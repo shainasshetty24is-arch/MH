@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mental Health Journey – Story Timeline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(120deg, #fff8ea 10%, #b6e6f5 100%);
+      margin: 0;
+      color: #2c374d;
+    }
+    .timeline-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2em 1em 2em 1em;
+      position: relative;
+    }
+    .timeline {
+      border-left: 5px solid #78c9e3;
+      margin-left: 1em;
+      position: relative;
+    }
+    .moment {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 20px #7be6fa22;
+      margin-bottom: 2.2em;
+      padding: 2em 2em 2em 3.2em;
+      position: relative;
+      min-height: 130px;
+      transition: background .2s;
+    }
+    .moment:hover {
+      background: #f3feff;
+    }
+    .moment::before {
+      content: "";
+      position: absolute;
+      left: -2.1em;
+      top: 1.6em;
+      width: 2.2em;
+      height: 2.2em;
+      border-radius: 50%;
+      background: #ffe066;
+      border: 4px solid #78c9e3;
+      z-index: 1;
+      box-shadow: 0 0 0 2px #fff;
+    }
+    .icon-outer {
+      position: absolute;
+      left: -2.05em;
+      top: 1.55em;
+      width: 2.1em;
+      height: 2.1em;
+      display: flex;
+      align-items: center; 
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .moment-title {
+      font-size: 1.34em;
+      color: #149ad7;
+      font-weight: 700;
+      margin-bottom: 0.6em;
+    }
+    .moment-content {
+      font-size: 1.12em;
+      margin-bottom: 0.9em;
+    }
+    .moment-svg {
+      width: 60px;
+      height: 60px;
+      float: right;
+      margin-left: 1em;
+      margin-top: -1.2em;
+      margin-bottom: 1em;
+    }
+    .activities-list {
+      list-style: none;
+      padding-left: 0.5em;
+    }
+    .activities-list li {
+      margin-bottom: 0.35em;
+      background: #fafdff;
+      padding: 0.1em 0.5em;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      font-size: 1.05em;
+    }
+    .widget button {
+      background: #149ad7;
+      color: #fff;
+      border: none;
+      font-size: 1.1em;
+      padding: 0.55em 2em;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 0.8em;
+      font-weight: 600;
+      box-shadow: 0 1px 7px #b6e6f566;
+    }
+    .widget button:hover {
+      background: #ffe066;
+      color: #149ad7;
+    }
+    #breathing-feedback {
+      color: #149ad7;
+      font-size: 1.09em;
+      margin-top: 1em;
+      min-height: 1.1em;
+    }
+    .resources a {
+      color: #149ad7;
+      text-decoration: none;
+      border-bottom: 2px dotted #ffe06688;
+      border-radius: 8px;
+      padding: 0.07em 0.18em;
+      transition: background .24s;
+    }
+    .resources a:hover {
+      background: #eafafc99;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 95%;
+      background: #fafdff;
+      padding: 0.7em;
+      border-radius: 8px;
+      border: 1.5px solid #78c9e3;
+      margin-bottom: 1em;
+      font-size: 1em;
+    }
+    .form-group button {
+      background: #ffe066;
+      color: #149ad7;
+      border: none;
+      padding: 0.5em 1.8em;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      box-shadow: 0 1px 7px #deecf866;
+      font-weight: 500;
+    }
+    .form-group button:hover { background: #149ad7; color:#fff;}
+    .thanks {
+      margin-top: 0.6em;
+      color: #149ad7;
+      font-weight: 500;
+    }
+    @media (max-width: 520px){
+      .moment { padding: 1.1em 0.7em 1.1em 2.6em;}
+      .timeline-wrapper { padding: 0.8em;}
+      .moment-svg { width: 38px; height:38px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="timeline-wrapper">
+    <div class="timeline">
+      <div class="moment">
+        <div class="icon-outer">🌏</div>
+        <div class="moment-title">Start Your Day</div>
+        <svg class="moment-svg" viewBox="0 0 64 64">
+          <ellipse cx="32" cy="46" rx="18" ry="6" fill="#ffe066"/>
+          <circle cx="32" cy="26" r="14" fill="#f9ed69"/>
+        </svg>
+        <div class="moment-content"><b>Pause. Breathe. You matter, right here, right now.</b></div>
+      </div>
+      <div class="moment">
+        <div class="icon-outer">🟦</div>
+        <div class="moment-title">Uplifting Mini-Activities</div>
+        <svg class="moment-svg" viewBox="0 0 64 64">
+          <ellipse cx="32" cy="32" rx="26" ry="13" fill="#b6e6f5"/>
+          <rect x="40" y="10" width="7" height="38" rx="3" fill="#149ad7"/>
+          <rect x="17" y="40" width="30" height="6" rx="3" fill="#ffe066"/>
+        </svg>
+        <div class="moment-content">
+          <ul class="activities-list">
+            <li>👀 Spot 5 blue things around you.</li>
+            <li>🎵 Hum your favorite happy tune for 30 seconds.</li>
+            <li>🙌 Stretch your arms up and wiggle your fingers.</li>
+            <li>📸 Take a photo of something that makes you smile.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="moment">
+        <div class="icon-outer">🧘</div>
+        <div class="moment-title">Reset Breathing Practice</div>
+        <svg class="moment-svg" viewBox="0 0 64 64">
+          <ellipse cx="32" cy="44" rx="15" ry="8" fill="#b6e6f5"/>
+          <circle cx="32" cy="24" r="9" fill="#78c9e3"/>
+        </svg>
+        <div class="moment-content widget">
+          <span>Click to try a gentle 14-second breathing:</span>
+          <button onclick="startBreathing()">Start Now</button>
+          <div id="breathing-feedback"></div>
+          <script>
+            function startBreathing() {
+              const out = document.getElementById('breathing-feedback');
+              let steps = [
+                'Inhale peace (4s)…', 
+                'Hold calm (4s)…',
+                'Exhale slowly (6s)…'];
+              let times = [4000,4000,6000];
+              let i = 0;
+              out.textContent = '';
+              function showStep() {
+                if (i < steps.length) {
+                  out.textContent = steps[i];
+                  setTimeout(showStep, times[i]);
+                  i++;
+                } else {
+                  out.textContent = "You did it. Revisit anytime.";
+                }
+              }
+              showStep();
+            }
+          </script>
+        </div>
+      </div>
+      <div class="moment resources">
+        <div class="icon-outer">🔗</div>
+        <div class="moment-title">Explore Trusted Resources</div>
+        <svg class="moment-svg" viewBox="0 0 64 64">
+          <rect x="11" y="30" width="23" height="7" rx="4" fill="#149ad7"/>
+          <rect x="33" y="30" width="22" height="7" rx="4" fill="#ffe066"/>
+        </svg>
+        <div class="moment-content">
+          <a href="https://mind.org.uk/" target="_blank">Mind UK</a> &nbsp;
+          <a href="https://www.nimh.nih.gov/health/topics" target="_blank">NIMH</a> <br>
+          <a href="https://mentalhealthindia.org/" target="_blank">MH India</a> &nbsp;
+          <a href="https://www.7cups.com/" target="_blank">7 Cups</a>
+        </div>
+      </div>
+      <div class="moment">
+        <div class="icon-outer">💬</div>
+        <div class="moment-title">Say Hello</div>
+        <svg class="moment-svg" viewBox="0 0 64 64">
+          <ellipse cx="32" cy="32" rx="18" ry="10" fill="#b6e6f5"/>
+          <ellipse cx="32" cy="38" rx="10" ry="4" fill="#ffe066"/>
+        </svg>
+        <form onsubmit="event.preventDefault(); sendMessage();">
+          <div class="form-group">
+            <input type="text" name="yourname" placeholder="Name (optional)">
+            <textarea name="yourmessage" required rows="3" placeholder="Your thoughts, greetings, or questions..."></textarea>
+            <button type="submit">Send</button>
+            <div class="thanks" id="contact-thanks"></div>
+          </div>
+        </form>
+        <script>
+          function sendMessage() {
+            let name = document.querySelector('[name="yourname"]').value.trim();
+            let msg = document.querySelector('[name="yourmessage"]').value.trim();
+            let thanks = document.getElementById('contact-thanks');
+            thanks.textContent = msg
+              ? `💙 Thank you${name ? ', ' + name : ''}! We wish you well.`
+              : '';
+          }
+        </script>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
